@@ -134,3 +134,21 @@ This removes real images with a side < 224 or a non-RGB mode, so the same image 
 ## Other generators (later stage)
 
 Mirror sizes (compressed): ADM 38.8 GB, BigGAN 24.2, glide 32.3, VQDM 38.2, wukong 97.2, SD v1.5 98.5, Midjourney 227.5 (about 557 GB in total). Only their `val` folders are needed. Download each archive in full, extract only `*/val/*` with 7-Zip, audit, and delete the archive. Evaluate each set as-is and with its AI images converted to JPEG Q96 4:4:4.
+
+## Training: ResNet-18
+
+- `scripts/train_resnet.py` fine-tunes an ImageNet-pretrained ResNet-18 (AdamW 1e-4, cosine schedule, batch 128, bf16, up to 10 epochs, early stopping on dev loss).
+- Each run evaluates its best checkpoint on both test versions (original fakes and fakes as JPEG Q96). It saves `final_metrics.json`, `history.jsonl` and per-image `predictions_*.csv` for bootstrap confidence intervals.
+- Augmentations live in `scripts/genimage_data.py`. Each is applied after the crop with p=0.5, the same way for both classes, and none changes the image size:
+  - `jpeg`: quality 30–100
+  - `blur`: σ 0–3
+  - `resize`: down 0.5–1.0× and back up
+  - `noise`: σ 0–10
+- Runs resume from `last.pt` when resubmitted and are skipped once finished.
+
+```bash
+bash slurm/submit_resnet_sweep.sh 0      # 8 runs for seed 0 (biased/debiased x 4 augmentations)
+bash slurm/submit_resnet_sweep.sh 1 2    # remaining seeds
+```
+
+Pilot runs (20k training images, 2 epochs, A100) are in `runs/pilot/`. A warm epoch runs at about 670 images/s, so a full epoch takes about 7 minutes.
