@@ -1,6 +1,6 @@
 # GenImage SD v1.4 on Slurm
 
-Project directory: `/home/abdulbasitmohammed01/projects/final_dl`.
+Project directory: `~/projects/final_dl`.
 
 This first stage downloads SD v1.4, tests and extracts its split archive, and audits the original images. It does not train a model or create JPEG-converted copies yet.
 
@@ -19,8 +19,8 @@ This first stage downloads SD v1.4, tests and extracts its split archive, and au
 Copy `scripts/`, `slurm/`, `requirements-data.txt`, and this guide into the project directory using your existing file-transfer method. Then run:
 
 ```bash
-mkdir -p /home/abdulbasitmohammed01/projects/final_dl
-cd /home/abdulbasitmohammed01/projects/final_dl
+mkdir -p ~/projects/final_dl
+cd ~/projects/final_dl
 mkdir -p logs reports data/archives data/raw
 conda create -n final_dl python=3.11 pip -y
 conda activate final_dl

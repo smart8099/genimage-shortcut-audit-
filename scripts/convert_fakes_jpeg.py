@@ -36,6 +36,8 @@ def convert(job):
     if not dst.exists():  # resumable: finished files were renamed atomically
         tmp = dst.with_name(f'.{dst.name}.{os.getpid()}.tmp')
         with Image.open(src) as im:
+            if im.mode == 'RGBA' and im.getchannel('A').getextrema()[0] == 255:
+                im = im.convert('RGB')  # fully opaque alpha carries nothing (e.g. GenImage ADM)
             if im.mode != 'RGB':
                 raise ValueError(f'Unexpected mode {im.mode} for {src}')
             im.save(tmp, 'JPEG', quality=quality, subsampling=subsampling, optimize=False, progressive=False)

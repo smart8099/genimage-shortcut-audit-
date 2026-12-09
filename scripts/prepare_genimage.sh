@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
-PROJECT_ROOT="${PROJECT_ROOT:-/home/abdulbasitmohammed01/projects/final_dl}"
+PROJECT_ROOT="${PROJECT_ROOT:-$HOME/projects/final_dl}"
 cd "$PROJECT_ROOT"
 # Run inside the final_dl Conda environment (the Slurm wrapper handles this).
 export HF_HOME="$PROJECT_ROOT/data/hf_cache"

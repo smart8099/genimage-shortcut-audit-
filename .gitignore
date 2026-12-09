@@ -1,8 +1,45 @@
-.venv-data/
+# ---- Python / environments ----
 __pycache__/
-data/
-reports/
-logs/
-*.zip
+*.py[cod]
+.venv*/
+.ipynb_checkpoints/
+node_modules/
+
+# ---- OS / editor ----
 .DS_Store
+.vscode/
+.idea/
+# Word/PowerPoint lock files
+~$*
+
+# ---- Data, model runs and logs (live on the cluster, far too large for git) ----
+data/
 runs/
+logs/
+*.pt
+*.pth
+*.npy
+*.npz
+
+# ---- Archives and course hand-in bundles ----
+*.zip
+*.tar
+*.tar.gz
+*.7z
+
+# ---- Reports: keep the small results (CSV stats, figures), drop the rest ----
+# Example images contain ImageNet / GenImage pictures, which we may not redistribute.
+reports/figures/canva_assets/
+reports/figures/intro_examples/
+reports/data-environment.txt
+
+# ---- Documents (reports, presenter guide, LaTeX) are kept local only ----
+docs/
+Progress_Update_Presenter_Guide.pdf
+
+# ---- Secrets (never commit) ----
+.env
+*.pem
+
+# ---- Kept local only (cluster job files) ----
+slurm/
