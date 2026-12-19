@@ -43,3 +43,6 @@ Progress_Update_Presenter_Guide.pdf
 
 # ---- Kept local only (cluster job files) ----
 slurm/
+
+# Slides
+*.pptx
